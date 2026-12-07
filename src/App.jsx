@@ -8,7 +8,7 @@ import WishJarPage from './pages/WishJarPage';
 import MessagePage from './pages/MessagePage';
 import MemoriesPage from './pages/MemoriesPage';
 import YesNoPage from './pages/YesNoPage';
-import CouponPage from './pages/CouponPage';
+import SnapVibePage from './pages/SnapVibePage';
 import CakePage from './pages/CakePage';
 import RsvpPage from './pages/RsvpPage';
 import SuccessPage from './pages/SuccessPage';
@@ -21,7 +21,7 @@ const PAGES = [
   'message',
   'memories',
   'yesno',
-  'coupons',
+  'snapvibe',
   'cake',
   'rsvp',
   'success',
@@ -143,7 +143,9 @@ export default function App() {
           {currentPage === 'yesno' && (
             <YesNoPage name={birthdayName} onYes={goNext} />
           )}
-          {currentPage === 'coupons' && <CouponPage onNext={goNext} />}
+          {currentPage === 'snapvibe' && (
+            <SnapVibePage name={birthdayName} onNext={goNext} />
+          )}
           {currentPage === 'cake' && (
             <CakePage name={birthdayName} onNext={goNext} />
           )}
