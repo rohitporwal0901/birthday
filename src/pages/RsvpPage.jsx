@@ -3,11 +3,11 @@ import { motion } from 'framer-motion';
 import ParticleCanvas from '../components/ParticleCanvas';
 
 const ACTIVITIES = [
-  { emoji: '🍝', name: 'Romantic Dinner', desc: 'Candlelight & wine' },
-  { emoji: '☕', name: 'Cute Cafe Date', desc: 'Coffee & deep talks' },
-  { emoji: '🎬', name: 'Movie Date', desc: 'Cuddles & popcorn' },
+  { emoji: '🍝', name: 'Dinner & Good Food', desc: 'Great food & warm vibes' },
+  { emoji: '☕', name: 'Cute Cafe Hangout', desc: 'Coffee & great talks' },
+  { emoji: '🎬', name: 'Movie Plan', desc: 'Good film & popcorn' },
   { emoji: '🚗', name: 'Long Drive', desc: 'Music & sunset vibes' },
-  { emoji: '🛍️', name: 'Shopping Spree', desc: 'Spoiling you today' },
+  { emoji: '🛍️', name: 'Shopping Spree', desc: 'Birthday treat day' },
   { emoji: '✨', name: 'Surprise Me', desc: 'Leave it to me 😉' },
 ];
 
@@ -57,7 +57,7 @@ export default function RsvpPage({ onSubmit }) {
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
             <h2 className="p4-title">Let&apos;s make this day unforgettable! ✨</h2>
             <p className="p4-sub">
-              How do you want me to spoil you today, gorgeous?
+              How should we celebrate your birthday today?
             </p>
           </motion.div>
         </div>

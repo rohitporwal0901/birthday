@@ -87,7 +87,7 @@ export default function LockPage({
       setTimeout(() => onUnlock(), 1150);
     } else {
       setShakeKey((k) => k + 1);
-      setErrorMsg('Hmm, enter YOUR real birthday gorgeous! 🎂💖');
+      setErrorMsg('Hmm, enter YOUR real birthday! 🎂✨');
     }
   };
 
@@ -133,7 +133,7 @@ export default function LockPage({
             ? 'Surprise Unlocked ✨'
             : isRescueMode
               ? 'Plan B Unlocked 🤭'
-              : 'Secret Birthday Vault 💖'}
+              : 'Birthday Surprise Vault ✨'}
         </div>
 
         <h1 className="lock-title">
@@ -152,7 +152,7 @@ export default function LockPage({
           {unlocked
             ? 'Opening your birthday magic...'
             : isRescueMode
-              ? 'Enter YOUR birth date & month to open your birthday surprise 🎂💖'
+              ? 'Enter YOUR birth date & month to open your birthday surprise 🎂✨'
               : 'Who is giving you this surprise? Pick their birth date & month ✨'}
         </p>
 
@@ -306,7 +306,7 @@ export default function LockPage({
             whileTap={{ scale: 0.96 }}
           >
             {unlocked
-              ? 'Unlocked! Entering... 💖'
+              ? 'Unlocked! Entering... ✨'
               : isRescueMode
                 ? 'Unlock with My Birthday 🎂 →'
                 : 'Unlock Surprise 🔓 →'}

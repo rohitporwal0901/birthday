@@ -15,17 +15,17 @@ const POLAROID_IMAGES = [
   {
     src: 'https://images.unsplash.com/photo-1518199266791-5375a83164ba?w=500&auto=format&fit=crop&q=60',
     alt: 'Memory 1',
-    caption: 'Every moment ✨',
+    caption: 'Good vibes only ✨',
   },
   {
     src: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=500&auto=format&fit=crop&q=60',
     alt: 'Memory 2',
-    caption: 'Together forever 💖',
+    caption: 'Best moments 📸',
   },
   {
     src: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&auto=format&fit=crop&q=60',
     alt: 'Memory 3',
-    caption: 'My favorite view 🌊',
+    caption: 'Chasing sunsets 🌊',
   },
 ];
 
@@ -62,7 +62,7 @@ export default function MessagePage({ name, onNext }) {
           style={{ textAlign: 'center', marginBottom: '20px' }}
         >
           <h3 className="p2-title" style={{ color: 'rgba(255,255,255,0.7)' }}>
-            To the one &amp; only
+            To someone truly special
           </h3>
           <h1 className="p2-name-night" style={{ color: '#fef08a' }}>
             {firstName} ✨
@@ -168,28 +168,24 @@ export default function MessagePage({ name, onNext }) {
           </div>
         </motion.div>
 
-        <motion.div variants={itemVariants} className="paper-stack">
-          <div className="paper-layer" />
-          <div className="paper-layer" />
-          <div className="paper-content">
-            <p className="letter-text">
-              My dearest {firstName},
-              <br />
-              <br />
-              Happy Birthday to my entire world! The day you were born was the
-              best day in history, because the universe was making my soulmate. 🥰
-              <br />
-              <br />
-              You are my peace, my home, and the most gorgeous girl I&apos;ve ever
-              laid eyes on. Every second with you feels like a dream I never want
-              to wake up from. I promise to love you, annoy you, and spoil you
-              today and every single day.
-              <br />
-              <br />
-              I love you endlessly and beyond the stars. ❤️
-            </p>
-            <div className="letter-sign">Forever yours, 🤍</div>
-          </div>
+        <motion.div variants={itemVariants} className="velvet-letter-card">
+          <div className="velvet-letter-seal">💌</div>
+          <p className="velvet-letter-text">
+            Hey <span className="velvet-name">{firstName}</span>,
+            <br />
+            <br />
+            Wishing you a very Happy Birthday! Honestly, getting to know you
+            recently has been such a refreshing and fun part of my days. 😊
+            <br />
+            <br />
+            You bring such warm, effortless energy and the best vibes whenever
+            we talk or hang out. Here&apos;s to more laughs, great
+            conversations, spontaneous plans, and amazing memories ahead!
+            <br />
+            <br />
+            Hope your day is as bright, fun, and special as your smile. ✨
+          </p>
+          <div className="velvet-letter-sign">Cheers to you, 🥂</div>
         </motion.div>
 
         <motion.div

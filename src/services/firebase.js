@@ -23,7 +23,7 @@ const db = getFirestore(app);
 export function getDefaultConfig() {
   return {
     birthdayPersonName: 'Deeksha Kataria',
-    splashMessage: 'you deserve the whole universe today ✨',
+    splashMessage: 'Here’s to good vibes, great laughs & an amazing year ahead ✨',
     senderDob: '10-11',
     recipientDob: '12-27',
   };

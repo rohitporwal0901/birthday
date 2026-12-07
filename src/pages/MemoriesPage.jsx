@@ -117,7 +117,7 @@ export default function MemoriesPage({ onNext }) {
             Our Memories
           </h2>
           <p className="p4-sub memories-sub" style={{ fontSize: '0.92rem' }}>
-            Moments that stole my heart ❤️
+            Little moments &amp; good vibes ✨
           </p>
         </motion.div>
 
@@ -191,9 +191,9 @@ export default function MemoriesPage({ onNext }) {
 
         <motion.div variants={itemVariants} className="audio-player-card">
           <p className="audio-text">
-            Every second with you is my
+            Here&apos;s to great music, good vibes
             <br />
-            absolute favorite memory ✨
+            &amp; fun times ahead ✨
           </p>
           <div className="audio-controls">
             <button
@@ -216,7 +216,7 @@ export default function MemoriesPage({ onNext }) {
           <p className="audio-status-hint">
             {isPlaying
               ? 'Playing... next surprise unlocks when the song ends ✨'
-              : 'Tap ▶ to play the song & unlock the next page 💖'}
+              : 'Tap ▶ to play the song & unlock the next page ✨'}
           </p>
         </motion.div>
       </motion.div>

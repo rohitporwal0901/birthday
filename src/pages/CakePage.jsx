@@ -181,7 +181,7 @@ export default function CakePage({ name, onNext }) {
         </h2>
         <p className="cake-subtitle">
           {celebrating
-            ? 'All wishes locked in! Happy Birthday 💖✨'
+            ? 'All wishes locked in! Happy Birthday 🎉✨'
             : micActive
               ? 'Blow steadily into your mic! 💨🕯️'
               : `Tap the mic button & blow to extinguish all ${litCount} candles`}

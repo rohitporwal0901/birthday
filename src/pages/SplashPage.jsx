@@ -30,7 +30,7 @@ export default function SplashPage({ name, onNext }) {
         <motion.div variants={itemVariants}>
           <div className="splash-tag">
             <span className="splash-tag-dot" />
-            Made with love, just for you ✨
+            A little birthday surprise, just for you ✨
           </div>
         </motion.div>
 
@@ -45,8 +45,8 @@ export default function SplashPage({ name, onNext }) {
         </motion.div>
 
         <motion.p className="splash-subtitle" variants={itemVariants}>
-          You deserve the whole universe today. Ready to unwrap a little magic
-          made just for you? 💖
+          Wishing you the happiest birthday! Ready to unwrap a few fun little
+          surprises made just for you? 🎉✨
         </motion.p>
 
         <motion.div

@@ -14,7 +14,7 @@ const REACTION_MESSAGES = [
   '',
   'Wait — it jumped!! 😭',
   'You really thought you could tap No? 😏',
-  'Look how big the Yes button is getting 👀💖',
+  'Look how big the Yes button is getting 👀✨',
   'Almost! (not really) 😂',
   'Okay, the No button left the chat 🏃‍♂️💨',
 ];
@@ -100,12 +100,12 @@ export default function YesNoPage({ name, onYes }) {
           </motion.div>
 
           <h2 className="yesno-question">
-            <span className="yesno-name-highlight">{firstName}</span>, will you
-            do me the honor of a romantic birthday date? ✨
+            <span className="yesno-name-highlight">{firstName}</span>, would you
+            like to go on a fun birthday hangout with me? ✨
           </h2>
 
           <p className="p3-hint" style={{ marginBottom: '2px' }}>
-            (spoiler: you literally can&apos;t say no to me 😉)
+            (spoiler: it&apos;s your birthday, so no excuses 😉)
           </p>
 
           <AnimatePresence mode="wait">
@@ -132,7 +132,7 @@ export default function YesNoPage({ name, onYes }) {
               whileTap={{ scale: 0.94 }}
               transition={{ type: 'spring', stiffness: 280, damping: 18 }}
             >
-              {accepted ? 'Yay!! Can’t wait 💖✨' : 'Yes! Anything for you 💖'}
+              {accepted ? 'Yay!! Going to be fun 🎉✨' : 'Yes! Let’s do it ✨'}
             </motion.button>
 
             {!noHidden && (

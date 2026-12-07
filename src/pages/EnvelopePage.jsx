@@ -74,7 +74,7 @@ export default function EnvelopePage({ onNext }) {
               marginBottom: '6px',
             }}
           >
-            Not material... just pure love ✨
+            Not material... just good vibes &amp; warm wishes ✨
           </motion.p>
         </motion.div>
 
@@ -147,9 +147,9 @@ export default function EnvelopePage({ onNext }) {
                 your surprise ♡
               </div>
               <div className={`letter-msg ${isOpen ? 'visible' : ''}`}>
-                You are my
+                So glad we met!
                 <br />
-                everything ♡
+                Happy Birthday ♡
                 <div className="letter-heart">✨</div>
               </div>
             </div>

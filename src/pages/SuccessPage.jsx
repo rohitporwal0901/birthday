@@ -37,7 +37,7 @@ export default function SuccessPage({
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3 }}
         >
-          It&apos;s a Date, my love! 💖
+          It&apos;s a Plan! 🎉✨
         </motion.h2>
 
         <motion.p
@@ -46,7 +46,7 @@ export default function SuccessPage({
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4 }}
         >
-          Get ready for a birthday as unforgettable as you are! 🥰
+          Get ready for a super fun birthday celebration! ✨
         </motion.p>
 
         <motion.div
@@ -56,7 +56,7 @@ export default function SuccessPage({
           transition={{ delay: 0.5 }}
         >
           <div className="vip-ticket-header">
-            <span>🎟️ VIP BIRTHDAY DATE PASS</span>
+            <span>🎟️ VIP BIRTHDAY HANGOUT PASS</span>
             <span className="vip-badge">CONFIRMED</span>
           </div>
 
@@ -87,9 +87,9 @@ export default function SuccessPage({
           transition={{ delay: 0.6 }}
         >
           <p className="quote-text">
-            “I look at you and see the rest of my life in front of my eyes.”
+            “Good times and great company make the best birthday memories.”
           </p>
-          <p className="quote-author">— Forever yours ❤️ ({firstName})</p>
+          <p className="quote-author">— Happy Birthday, {firstName} 🥂</p>
         </motion.div>
       </motion.div>
     </div>
