@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { getBirthdayConfig, saveRsvp } from './services/firebase';
+import LockPage from './pages/LockPage';
 import SplashPage from './pages/SplashPage';
 import EnvelopePage from './pages/EnvelopePage';
 import WishJarPage from './pages/WishJarPage';
@@ -12,6 +13,7 @@ import RsvpPage from './pages/RsvpPage';
 import SuccessPage from './pages/SuccessPage';
 
 const PAGES = [
+  'lock',
   'splash',
   'envelope',
   'wishjar',
@@ -95,6 +97,8 @@ export default function App() {
   }
 
   const birthdayName = config?.birthdayPersonName || 'Deeksha Kataria';
+  const senderDob = (config?.senderDob || '10-11').slice(-5);
+  const recipientDob = (config?.recipientDob || '12-27').slice(-5);
   const currentPage = PAGES[stepIndex];
 
   return (
@@ -118,6 +122,13 @@ export default function App() {
           transition={slideTransition}
           style={{ position: 'absolute', inset: 0 }}
         >
+          {currentPage === 'lock' && (
+            <LockPage
+              senderDob={senderDob}
+              recipientDob={recipientDob}
+              onUnlock={goNext}
+            />
+          )}
           {currentPage === 'splash' && (
             <SplashPage name={birthdayName} onNext={goNext} />
           )}
@@ -145,14 +156,16 @@ export default function App() {
         </motion.div>
       </AnimatePresence>
 
-      {currentPage !== 'success' && (
+      {currentPage !== 'lock' && currentPage !== 'success' && (
         <div className="progress-dots-pill">
-          {PAGES.slice(0, -1).map((_, idx) => (
-            <div
-              key={idx}
-              className={`progress-dot-item ${idx === stepIndex ? 'active' : ''}`}
-            />
-          ))}
+          {
+            PAGES.slice(1, -1).map((_, idx) => (
+              <div
+                key={idx}
+                className={`progress-dot-item ${idx === stepIndex - 1 ? 'active' : ''}`}
+              />
+            ))
+          }
         </div>
       )}
     </div>

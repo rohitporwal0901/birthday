@@ -1607,6 +1607,280 @@ body {
   }
 }
 
+/* === Lock Page: Secret Birthday Vault === */
+.lock-page {
+  padding: 24px 16px;
+}
+
+.lock-glass-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 380px;
+  padding: 28px 22px 26px;
+  border-radius: 28px;
+  background: rgba(24, 13, 38, 0.78);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.58),
+    0 0 38px rgba(251, 113, 133, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.lock-orb-wrap {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.lock-halo-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(254, 240, 138, 0.45);
+  animation: spin-halo 16s linear infinite;
+}
+
+.lock-halo-ring.unlocked {
+  border-color: rgba(134, 239, 172, 0.8);
+  animation-duration: 5s;
+}
+
+@keyframes spin-halo {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.lock-icon-orb {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  background: linear-gradient(135deg, rgba(251, 113, 133, 0.25), rgba(124, 58, 237, 0.32));
+  border: 1px solid rgba(254, 240, 138, 0.3);
+  box-shadow: 0 0 26px rgba(251, 113, 133, 0.25);
+}
+
+.lock-icon-orb.unlocked {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.3), rgba(251, 191, 36, 0.3));
+  border-color: rgba(134, 239, 172, 0.5);
+  box-shadow: 0 0 32px rgba(34, 197, 94, 0.35);
+}
+
+.lock-title {
+  font-family: Playfair Display, serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.lock-subtitle {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.74);
+  max-width: 295px;
+  margin-bottom: 16px;
+}
+
+.lock-chances-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+.lock-chance-pill {
+  width: 22px;
+  height: 6px;
+  border-radius: 999px;
+  transition: all 0.3s ease;
+}
+
+.lock-chance-pill.active {
+  background: linear-gradient(90deg, #fb7185, #fbbf24);
+  box-shadow: 0 0 8px rgba(251, 113, 133, 0.55);
+}
+
+.lock-chance-pill.used {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.lock-chances-text {
+  font-size: 0.76rem;
+  color: #fef08a;
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+.lock-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.jewel-picker-row {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 12px;
+  width: 100%;
+}
+
+.jewel-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 10px 8px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 10px 24px rgba(0, 0, 0, 0.28);
+}
+
+.jewel-label {
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(254, 240, 138, 0.8);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.jewel-step-btn {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.72rem;
+  padding: 4px 0;
+  cursor: pointer;
+  transition: color 0.2s, transform 0.15s;
+}
+
+.jewel-step-btn:hover:not(:disabled) {
+  color: #fef08a;
+  transform: scale(1.15);
+}
+
+.jewel-value-box {
+  position: relative;
+  width: 100%;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.jewel-value-num {
+  font-family: Playfair Display, serif;
+  font-size: 2.15rem;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1;
+}
+
+.jewel-month-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+
+.jewel-value-short {
+  font-family: Playfair Display, serif;
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 0.04em;
+}
+
+.jewel-value-full {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.68);
+  margin-top: 2px;
+}
+
+.jewel-native-select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.lock-date-preview {
+  align-self: center;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(254, 240, 138, 0.1);
+  border: 1px solid rgba(254, 240, 138, 0.25);
+  color: #fef08a;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  animation: shimmer-sweep 2.8s infinite;
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    left: -120%;
+  }
+  55%,
+  100% {
+    left: 140%;
+  }
+}
+
+.lock-error-msg {
+  color: #fda4af;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
 @keyframes heartbeat-seal {
   0%,
   100% {

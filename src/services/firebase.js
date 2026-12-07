@@ -24,6 +24,8 @@ export function getDefaultConfig() {
   return {
     birthdayPersonName: 'Deeksha Kataria',
     splashMessage: 'you deserve the whole universe today ✨',
+    senderDob: '10-11',
+    recipientDob: '12-27',
   };
 }
 

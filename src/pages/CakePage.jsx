@@ -10,11 +10,12 @@ export default function CakePage({ name, onNext }) {
   const [micActive, setMicActive] = useState(false);
   const [micError, setMicError] = useState('');
   const [blowLevel, setBlowLevel] = useState(0);
+  const [blowProgress, setBlowProgress] = useState(0);
 
   const streamRef = useRef(null);
   const audioCtxRef = useRef(null);
   const rafRef = useRef(null);
-  const blowFramesRef = useRef(0);
+  const blowScoreRef = useRef(0);
 
   const firstName = name?.split(' ')[0] || 'Rohit';
   const litCount = candles.filter(Boolean).length;
@@ -29,7 +30,7 @@ export default function CakePage({ name, onNext }) {
       streamRef.current = null;
     }
     if (audioCtxRef.current) {
-      audioCtxRef.current.close().catch(() => { });
+      audioCtxRef.current.close().catch(() => {});
       audioCtxRef.current = null;
     }
     setMicActive(false);
@@ -46,13 +47,14 @@ export default function CakePage({ name, onNext }) {
       stopMic();
       setTimeout(() => {
         onNext();
-      }, 1900);
+      }, 2100);
       return true;
     });
   }, [onNext, stopMic]);
 
   const blowAll = useCallback(() => {
     setCandles([false, false, false, false, false]);
+    setBlowProgress(100);
     triggerCelebration();
   }, [triggerCelebration]);
 
@@ -69,7 +71,13 @@ export default function CakePage({ name, onNext }) {
     if (micActive || celebrating) return;
     setMicError('');
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: false,
+          noiseSuppression: false,
+          autoGainControl: false,
+        },
+      });
       streamRef.current = stream;
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       const ctx = new AudioCtx();
@@ -81,32 +89,58 @@ export default function CakePage({ name, onNext }) {
       const source = ctx.createMediaStreamSource(stream);
       const analyser = ctx.createAnalyser();
       analyser.fftSize = 256;
+      analyser.smoothingTimeConstant = 0.45;
       source.connect(analyser);
 
-      const dataArray = new Uint8Array(analyser.frequencyBinCount);
+      const freqData = new Uint8Array(analyser.frequencyBinCount);
+      const timeData = new Uint8Array(analyser.fftSize);
+
       setMicActive(true);
-      blowFramesRef.current = 0;
+      blowScoreRef.current = 0;
+      let frameCount = 0;
+      let baselineSum = 0;
+      let baseline = 14;
 
       const detect = () => {
-        analyser.getByteFrequencyData(dataArray);
-        // Focus on low-mid frequencies where breath/blow wind energy sits
-        let sum = 0;
-        const binCount = Math.min(24, dataArray.length);
-        for (let i = 0; i < binCount; i++) {
-          sum += dataArray[i];
+        analyser.getByteFrequencyData(freqData);
+        analyser.getByteTimeDomainData(timeData);
+
+        let lowSum = 0;
+        const lowBins = Math.min(20, freqData.length);
+        for (let i = 0; i < lowBins; i++) {
+          lowSum += freqData[i];
         }
-        const avg = sum / binCount;
-        const normalized = Math.min(1, avg / 95);
+        const lowAvg = lowSum / lowBins;
+
+        let rmsSum = 0;
+        for (let i = 0; i < timeData.length; i++) {
+          const v = (timeData[i] - 128) / 128;
+          rmsSum += v * v;
+        }
+        const rms = Math.sqrt(rmsSum / timeData.length) * 140;
+        const energy = Math.max(lowAvg, rms);
+
+        frameCount += 1;
+        if (frameCount <= 12) {
+          baselineSum += energy;
+          baseline = Math.max(10, baselineSum / frameCount);
+        }
+
+        const threshold = Math.max(24, baseline * 1.85);
+        const normalized = Math.min(1, Math.max(0, (energy - baseline * 0.8) / 55));
         setBlowLevel(normalized);
 
-        if (avg > 58) {
-          blowFramesRef.current += 1;
-          if (blowFramesRef.current >= 7) {
-            blowAll();
-            return;
-          }
+        if (frameCount > 12 && energy > threshold) {
+          blowScoreRef.current = Math.min(100, blowScoreRef.current + 14);
         } else {
-          blowFramesRef.current = Math.max(0, blowFramesRef.current - 1);
+          blowScoreRef.current = Math.max(0, blowScoreRef.current - 3);
+        }
+
+        setBlowProgress(Math.round(blowScoreRef.current));
+
+        if (blowScoreRef.current >= 100) {
+          blowAll();
+          return;
         }
 
         rafRef.current = requestAnimationFrame(detect);
@@ -114,7 +148,9 @@ export default function CakePage({ name, onNext }) {
 
       detect();
     } catch {
-      setMicError('Mic access denied — tap candles or use the button below! 🕯️');
+      setMicError(
+        'Mic permission blocked — tap each candle directly to blow it out! 🕯️'
+      );
     }
   };
 
@@ -147,8 +183,8 @@ export default function CakePage({ name, onNext }) {
           {celebrating
             ? 'All wishes locked in! Happy Birthday 💖✨'
             : micActive
-              ? 'Blow into your mic now! 💨🕯️'
-              : `Blow into mic or tap each candle (${litCount} left)`}
+              ? 'Blow steadily into your mic! 💨🕯️'
+              : `Tap the mic button & blow to extinguish all ${litCount} candles`}
         </p>
 
         <div className="cake-stage">
@@ -168,19 +204,19 @@ export default function CakePage({ name, onNext }) {
                       className="candle-flame"
                       initial={{ scale: 0.6, opacity: 0 }}
                       animate={{
-                        scale: [1, 1.16 - blowLevel * 0.25, 0.96, 1.1, 1],
+                        scale: [1, 1.16 - blowLevel * 0.3, 0.94, 1.1, 1],
                         rotate: [
-                          -3 - blowLevel * 18,
-                          4 + blowLevel * 16,
-                          -2 - blowLevel * 14,
+                          -3 - blowLevel * 22,
+                          4 + blowLevel * 18,
+                          -2 - blowLevel * 16,
                           0,
                         ],
-                        skewX: blowLevel * 18,
+                        skewX: blowLevel * 24,
                         opacity: 1,
                       }}
                       exit={{ scale: 0, y: -14, opacity: 0 }}
                       transition={{
-                        duration: micActive ? 0.28 : 1.1,
+                        duration: micActive ? 0.25 : 1.1,
                         repeat: Infinity,
                         ease: 'easeInOut',
                       }}
@@ -215,39 +251,30 @@ export default function CakePage({ name, onNext }) {
             <div className="blow-meter-track">
               <div
                 className="blow-meter-fill"
-                style={{ width: `${Math.round(blowLevel * 100)}%` }}
+                style={{ width: `${Math.max(blowProgress, Math.round(blowLevel * 45))}%` }}
               />
             </div>
-            <span className="blow-meter-label">Listening for your blow... 💨</span>
+            <span className="blow-meter-label">
+              {blowProgress > 20
+                ? `Keep blowing! ${blowProgress}% 💨`
+                : 'Mic active — blow towards your phone mic 🌬️'}
+            </span>
           </div>
         )}
 
         {micError && <p className="cake-mic-err">{micError}</p>}
 
-        <div className="cake-actions">
-          {!micActive && !celebrating && (
-            <motion.button
-              type="button"
-              className="btn-mic-blow"
-              onClick={startMicBlow}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.96 }}
-            >
-              🎙️ Blow Candles with Mic
-            </motion.button>
-          )}
-
+        {!micActive && !celebrating && (
           <motion.button
             type="button"
             className="btn-splash"
-            onClick={blowAll}
-            disabled={celebrating}
+            onClick={startMicBlow}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.96 }}
           >
-            {celebrating ? 'Celebrating 🎉✨' : 'Blow Out All Candles 💨'}
+            🎙️ Blow Out Candles 💨
           </motion.button>
-        </div>
+        )}
       </motion.div>
     </div>
   );
