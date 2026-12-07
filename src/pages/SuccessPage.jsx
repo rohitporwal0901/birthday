@@ -56,7 +56,7 @@ export default function SuccessPage({
           transition={{ delay: 0.5 }}
         >
           <div className="vip-ticket-header">
-            <span>🎟️ VIP BIRTHDAY HANGOUT PASS</span>
+            <span className="vip-ticket-title">🎟️ VIP BIRTHDAY PASS</span>
             <span className="vip-badge">CONFIRMED</span>
           </div>
 
