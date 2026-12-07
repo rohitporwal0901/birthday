@@ -2050,35 +2050,19 @@ body {
   color: #fda4af;
 }
 
-/* === SnapVibe Page: Snapchat-Style Emoji Reactions & Aura === */
-.snap-page {
+/* === SpinWheel Page: Birthday Treat Wheel === */
+.wheel-page {
   padding: 20px 16px calc(68px + env(safe-area-inset-bottom));
 }
 
-.snap-floating-layer {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 25;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.snap-burst-emoji {
-  position: absolute;
-  font-size: 2.1rem;
-  filter: drop-shadow(0 6px 14px rgba(251, 113, 133, 0.45));
-}
-
-.snap-glass-card {
+.wheel-glass-card {
   position: relative;
-  z-index: 2;
+  z-index: 10;
   width: 100%;
   max-width: 380px;
-  padding: 26px 20px 24px;
+  padding: 24px 20px 22px;
   border-radius: 28px;
-  background: rgba(24, 13, 38, 0.78);
+  background: rgba(24, 13, 38, 0.82);
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -2091,126 +2075,131 @@ body {
   text-align: center;
 }
 
-.snap-streak-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(254, 240, 138, 0.25);
-  color: #fef08a;
-  font-size: 0.75rem;
-  font-weight: 600;
-  margin-bottom: 16px;
-}
-
-.snap-streak-dot {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.5);
-}
-
-.snap-avatar-aura {
-  width: 88px;
-  height: 88px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(219, 39, 119, 0.28));
-  border: 1px solid rgba(254, 240, 138, 0.4);
-  margin-bottom: 12px;
-  cursor: pointer;
-}
-
-.snap-avatar-emoji {
-  font-size: 2.7rem;
-}
-
-.snap-name-title {
+.wheel-title {
   font-family: Playfair Display, serif;
-  font-size: 1.75rem;
+  font-size: 1.65rem;
   font-weight: 700;
   color: #fff;
-  margin-bottom: 12px;
+  margin-bottom: 6px;
 }
 
-.snap-vibe-tabs {
+.wheel-subtitle {
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 18px;
+  line-height: 1.45;
+}
+
+.wheel-stage {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 7px;
-  margin-bottom: 12px;
-}
-
-.snap-vibe-tab {
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.07);
-  color: rgba(255, 255, 255, 0.8);
-  border-radius: 999px;
-  padding: 6px 11px;
-  font-family: Sora, sans-serif;
-  font-size: 0.72rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.snap-vibe-tab.active {
-  background: linear-gradient(135deg, rgba(124, 58, 237, 0.65), rgba(219, 39, 119, 0.6));
-  border-color: rgba(254, 240, 138, 0.5);
-  color: #fff;
-}
-
-.snap-compliment {
-  font-size: 0.86rem;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.82);
-  min-height: 44px;
-  margin-bottom: 14px;
-  max-width: 295px;
-}
-
-.snap-reaction-dock {
-  width: 100%;
-  padding: 12px 10px;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  flex-direction: column;
+  align-items: center;
   margin-bottom: 16px;
 }
 
-.snap-dock-hint {
-  display: block;
-  font-size: 0.72rem;
-  color: rgba(255, 255, 255, 0.6);
-  margin-bottom: 10px;
-}
-
-.snap-emoji-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 6px;
-}
-
-.snap-emoji-btn {
-  flex: 1;
-  height: 46px;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.08);
+.wheel-pointer {
   font-size: 1.45rem;
-  cursor: pointer;
+  color: #fef08a;
+  line-height: 1;
+  margin-bottom: -8px;
+  z-index: 6;
+  filter: drop-shadow(0 4px 10px rgba(254, 240, 138, 0.8));
+}
+
+.wheel-outer-ring {
+  position: relative;
+  width: 232px;
+  height: 232px;
+  border-radius: 50%;
+  padding: 6px;
+  background: linear-gradient(135deg, #fef08a, #fb7185, #7c3aed);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.5),
+    0 0 28px rgba(251, 113, 133, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.2s;
 }
 
-.snap-emoji-btn:hover {
-  background: rgba(255, 255, 255, 0.18);
+.wheel-disc {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+}
+
+.wheel-slice-label {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.wheel-slice-emoji {
+  font-size: 1.65rem;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+}
+
+.wheel-center-hub {
+  position: absolute;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 2px solid #fef08a;
+  background: radial-gradient(circle, #2a123f 0%, #12071d 100%);
+  color: #fef08a;
+  font-family: Sora, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  z-index: 5;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+  transition: transform 0.2s;
+}
+
+.wheel-center-hub:hover:not(:disabled) {
+  transform: scale(1.07);
+}
+
+.wheel-result-box {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: rgba(254, 240, 138, 0.12);
+  border: 1px solid rgba(254, 240, 138, 0.35);
+  margin-bottom: 14px;
+}
+
+.wheel-result-badge {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #fef08a;
+  margin-bottom: 4px;
+}
+
+.wheel-result-desc {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.86);
+  line-height: 1.4;
+}
+
+.wheel-idle-hint {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 14px;
+  min-height: 22px;
+}
+
+.wheel-actions {
+  width: 100%;
 }
 
 @keyframes heartbeat-seal {
